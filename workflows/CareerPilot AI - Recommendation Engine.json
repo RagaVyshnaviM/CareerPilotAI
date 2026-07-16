@@ -1,0 +1,509 @@
+{
+  "name": "CareerPilot AI - Recommendation Engine",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "b07dc537-8de4-4091-bbf3-6e6bc53fe43c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Te5n5NgHyZZNWyHCI_BjRtsFypNhzeddQWLxR_9X1HY",
+          "mode": "list",
+          "cachedResultName": "CareerPilot (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Te5n5NgHyZZNWyHCI_BjRtsFypNhzeddQWLxR_9X1HY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1415131660,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Te5n5NgHyZZNWyHCI_BjRtsFypNhzeddQWLxR_9X1HY/edit#gid=1415131660"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -80
+      ],
+      "id": "d63f27bd-1a72-43c5-8836-4e379046162d",
+      "name": "Get User Profile",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "98coIEJpPYo9RPgj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1NsWgTzBTXpTFjfb_hQLk-Bamr9PbkduLTKcUdwGfj3c",
+          "mode": "list",
+          "cachedResultName": "Opportunities Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NsWgTzBTXpTFjfb_hQLk-Bamr9PbkduLTKcUdwGfj3c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NsWgTzBTXpTFjfb_hQLk-Bamr9PbkduLTKcUdwGfj3c/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        -80
+      ],
+      "id": "19f61718-ca93-443d-8f7c-907662370e8c",
+      "name": "Get Opportunities",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "98coIEJpPYo9RPgj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        896,
+        -80
+      ],
+      "id": "64cbc914-6138-438f-bc77-b1375db85d86",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        976,
+        144
+      ],
+      "id": "39f6f41c-20e5-4537-8a72-f62564c86050",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "J5dJGCBpbRDKdueN",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OmA1f0Yp4S5ThzYDOI4R-LhMkcCU9nkjvXGaNW1XH-c",
+          "mode": "list",
+          "cachedResultName": "Recommendations Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OmA1f0Yp4S5ThzYDOI4R-LhMkcCU9nkjvXGaNW1XH-c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OmA1f0Yp4S5ThzYDOI4R-LhMkcCU9nkjvXGaNW1XH-c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Match Score",
+              "displayName": "Match Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Recommendation",
+              "displayName": "Recommendation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Why Recommended",
+              "displayName": "Why Recommended",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Missing Skills ",
+              "displayName": "Missing Skills ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Preparation Plan",
+              "displayName": "Preparation Plan",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Deadline",
+              "displayName": "Deadline",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Missing Skills",
+              "displayName": "Missing Skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1472,
+        112
+      ],
+      "id": "ccdd3682-ff85-4fcb-9b33-9775a7822c05",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "98coIEJpPYo9RPgj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get User Profile').item.json.Email }}",
+        "subject": "Recommendations",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1472,
+        -272
+      ],
+      "id": "cd07e797-fe62-4923-8c88-84b60bfac26e",
+      "name": "Send a message",
+      "webhookId": "292d1581-bf81-492d-aafc-b594f28ee069",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "EfzuIrfIIimjTxdl",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "8018775990",
+        "text": "={{ $json.telegram }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        -80
+      ],
+      "id": "fa1b423c-ca51-4b6a-beb7-141010699999",
+      "name": "Send a text message",
+      "webhookId": "bf7247da-8696-4e09-a1df-2a3bd32867a5",
+      "credentials": {
+        "telegramApi": {
+          "id": "xdZR0a1xl4ZQDnJA",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst data = JSON.parse($json.text);\n\nlet html = `\n<h2>🚀 CareerPilot AI - Personalized Recommendations</h2>\n\n<p>Hello <b>${data.student_name}</b>,</p>\n\n<p>Based on your profile, here are your best opportunities.</p>\n\n<hr>\n`;\n\ndata.recommendations.forEach((rec, index) => {\n  html += `\n<h3>${index + 1}. ${rec.company} - ${rec.role}</h3>\n\n<ul>\n<li><b>Match Score:</b> ${rec.match_score}%</li>\n<li><b>Confidence:</b> ${rec.confidence_score}%</li>\n<li><b>Why Recommended:</b> ${rec.why_recommended}</li>\n<li><b>Matching Skills:</b> ${rec.matching_skills}</li>\n<li><b>Missing Skills:</b> ${rec.missing_skills}</li>\n<li><b>Preparation Plan:</b> ${rec.preparation_plan}</li>\n<li><b>Location:</b> ${rec.location}</li>\n<li><b>Stipend:</b> ${rec.stipend}</li>\n<li><b>Deadline:</b> ${rec.deadline}</li>\n<li><b>Apply Link:</b> <a href=\"${rec.apply_link}\">${rec.apply_link}</a></li>\n</ul>\n\n<hr>\n`;\n});\n\nhtml += `<h3>📌 Overall Advice</h3><ul>`;\n\ndata.overall_advice.forEach(item => {\n  html += `<li>${item}</li>`;\n});\n\nhtml += `\n</ul>\n\n<p>Best of luck!<br><b>CareerPilot AI</b></p>\n`;\n\nreturn [\n  {\n    json: {\n      html\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        -176
+      ],
+      "id": "9b837e35-2afd-4b1d-a80d-025d40dfc439",
+      "name": "convert json to html"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst data = JSON.parse($json.text);\n\nreturn data.recommendations.map(rec => ({\n  json: {\n    Date: new Date().toLocaleDateString(\"en-GB\"),\n    Name: data.student_name,\n    Company: rec.company,\n    Role: rec.role,\n    \"Match Score\": rec.match_score,\n    Recommendation: `${rec.company} - ${rec.role}`,\n    \"Why Recommended\": rec.why_recommended,\n    \"Missing Skills\": rec.missing_skills,\n    Priority:\n      rec.match_score >= 90\n        ? \"HIGH\"\n        : rec.match_score >= 75\n        ? \"MEDIUM\"\n        : \"LOW\",\n    \"Preparation Plan\": rec.preparation_plan,\n    Deadline: rec.deadline\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1248,
+        112
+      ],
+      "id": "bc5eea9c-f103-41a0-b4f3-24bf797f5fdf",
+      "name": "convert json to object"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst html = $json.html;\n\nlet text = html;\n\n// Convert headings\ntext = text.replace(/<h2>(.*?)<\\/h2>/g, \"🚀 <b>$1</b>\\n\\n\");\ntext = text.replace(/<h3>(.*?)<\\/h3>/g, \"\\n<b>$1</b>\\n\");\n\n// Remove horizontal rules\ntext = text.replace(/<hr>/g, \"\\n------------------------\\n\");\n\n// Convert bullet lists\ntext = text.replace(/<ul>/g, \"\");\ntext = text.replace(/<\\/ul>/g, \"\");\ntext = text.replace(/<li>/g, \"• \");\ntext = text.replace(/<\\/li>/g, \"\\n\");\n\n// Paragraphs\ntext = text.replace(/<p>/g, \"\");\ntext = text.replace(/<\\/p>/g, \"\\n\");\n\n// Line breaks\ntext = text.replace(/<br>/g, \"\\n\");\n\n// Remove any remaining HTML tags\ntext = text.replace(/<[^>]+>/g, \"\");\n\nreturn [\n  {\n    json: {\n      telegram: text\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        -80
+      ],
+      "id": "dca21c05-666d-49c8-8141-d589291f4764",
+      "name": "convert html to text"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst user = $('Get User Profile').first().json;\nconst opportunities = $('Get Opportunities').all().map(item => item.json);\n\nreturn [\n  {\n    json: {\n      prompt: `\nYou are an AI internship recommendation assistant.\n\nUser Profile:\n\nName: ${user[\"Full Name\"]}\nEmail: ${user.Email}\nGraduation Year: ${user[\"Graduation Year\"]}\nBranch: ${user.Branch}\nCGPA: ${user.CGPA}\n\nInterested Roles:\n${user[\"Which roles are you interested in?\"]}\n\nInterested Domains:\n${user[\"Which Domains are you interested in?\"]}\n\nCurrent Skills:\n${user[\"Current Skills\"]}\n\nCurrently Learning:\n${user[\"Currently Learning\"]}\n\nPreferred Location:\n${user[\"Preferred Location\"]}\n\nMinimum Stipend:\n${user[\"Minimum Stipend\"]}\n\n\nAvailable Internship Opportunities:\n\n${JSON.stringify(opportunities, null, 2)}\n\nTask:\n\nYou are CareerPilot AI, an intelligent AI career recommendation assistant.\n\nAnalyze the student's profile and compare it with all available opportunities.\n\nRank all opportunities based on:\n\n- 40% Skills Match\n- 20% Eligibility\n- 15% Domain Match\n- 10% Preferred Location\n- 10% Minimum Stipend\n- 5% Deadline Urgency\n\nRecommend ONLY the TOP 3 opportunities.\n\nFor each recommendation provide:\n\n- Company\n- Role\n- Type (Internship / Workshop / Hackathon / Job)\n- Match Score (0-100)\n- Confidence Score (0-100)\n- Why Recommended\n- Matching Skills\n- Missing Skills\n- Preparation Plan\n- Location\n- Stipend\n- Deadline\n- Apply Link\n\nAfter all recommendations provide:\n\nOverall Advice:\n- Give 4 personalized suggestions to improve the student's chances.\n\nIMPORTANT:\n\nReturn ONLY valid JSON.\n\nUse EXACTLY this format:\n\n{\n  \"student_name\": \"\",\n  \"email\": \"\",\n  \"recommendations\": [\n    {\n      \"company\": \"\",\n      \"role\": \"\",\n      \"type\": \"\",\n      \"match_score\": 0,\n      \"confidence_score\": 0,\n      \"why_recommended\": \"\",\n      \"matching_skills\": \"\",\n      \"missing_skills\": \"\",\n      \"preparation_plan\": \"\",\n      \"location\": \"\",\n      \"stipend\": \"\",\n      \"deadline\": \"\",\n      \"apply_link\": \"\"\n    }\n  ],\n  \"overall_advice\": [\n    \"\",\n    \"\",\n    \"\",\n    \"\"\n  ]\n}\n\nDo not include markdown.\nDo not include explanations.\nReturn JSON only.\n`\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        -80
+      ],
+      "id": "5de1a341-ea7a-4c9c-bb5f-cc17db60a2ea",
+      "name": "gemini prompt"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get User Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get User Profile": {
+      "main": [
+        [
+          {
+            "node": "Get Opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Opportunities": {
+      "main": [
+        [
+          {
+            "node": "gemini prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "convert json to html",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "convert json to object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        []
+      ]
+    },
+    "convert json to html": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "convert html to text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert json to object": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert html to text": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gemini prompt": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "b90e2acc-be8f-48e6-8a28-f1f32ffef5ff",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "71147e6d34bdea03d8b2d04d806d4928103084d16ec413e94ff176424808465c"
+  },
+  "nodeGroups": [],
+  "id": "X6zkjLTEveLEKNu7",
+  "tags": []
+}
